@@ -18,6 +18,8 @@ IBM AltoroJ
 
 package com.ibm.security.appscan.altoromutual.servlet;
 
+import org.apache.commons.text.StringEscapeUtils;
+
 import java.io.IOException;
 
 import javax.servlet.ServletException;
@@ -99,7 +101,8 @@ public class SurveyServlet extends HttpServlet {
 			request.getSession().setAttribute("surveyStep", step);
 		}
 		response.setContentType("text/html");
-		response.getWriter().write(content);
+		String safeContent = StringEscapeUtils.escapeHtml4(content);
+		response.getWriter().write(safeContent);
 		response.getWriter().flush();
 		
 	}
